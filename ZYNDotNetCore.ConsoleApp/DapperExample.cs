@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Text;
+using System.Data.SqlClient;
+using Dapper;
+
+namespace ZYNDotNetCore.ConsoleApp
+{
+    public class DapperExample
+    {
+
+        private readonly string _connectionString = "Server=localhost;Database=ZYNDotNetCore;Trusted_Connection=True;TrustServerCertificate=True;";
+        public void Read()
+        {
+            //using (IDbConnection db = new SqlConnection(_connectionString))
+            //{
+            //    string query = "select * from tbl_blog where DeleteFlag = 0;";
+            //    var lst = db.Query(sql: query).ToList();
+            //    foreach (var item in lst)
+            //    {
+            //        Console.WriteLine(item.BlogId);
+            //        Console.WriteLine(item.BlogTitle);
+            //        Console.WriteLine(item.BlogAuthor);
+            //        Console.WriteLine(item.BlogContent);
+            //    }
+
+            //}
+
+            using (IDbConnection db = new SqlConnection(_connectionString))
+            {
+                string query = "select * from tbl_blog where DeleteFlag = 0;";
+                var lst = db.Query(sql: query).ToList();
+                foreach (var item in lst)
+                {
+                    Console.WriteLine(item.BlogId);
+                    Console.WriteLine(item.BlogTitle);
+                    Console.WriteLine(item.BlogAuthor);
+                    Console.WriteLine(item.BlogContent);
+                }
+
+            }
+
+
+        }
+    
+        public void Create(string title, string author, string content)
+        {
+            string query = $@"INSERT INTO [dbo].[Tbl_Blog]
+           ([BlogTitle]
+           ,[BlogAuthor]
+           ,[BlogContent]
+           ,[DeleteFlag])
+     VALUES
+           (@BlogTitle
+           ,@BlogAuthor
+           ,@BlogContent
+           ,0)";
+            using(IDbConnection db = new SqlConnection(_connectionString))
+            {
+                int result = db.Execute(query, new 
+                { 
+                    BlogTitle = title,
+                    BlogAuthor = author,
+                    BlogContent = content,
+                });
+                Console.WriteLine(result == 1 ? "Saving Successful." : "Saving Failed.");
+            }
+        }
+    }
+}

@@ -23,8 +23,12 @@ AdoDotNetExample adoDotNetExample = new AdoDotNetExample();
 
 //adoDotNetExample.Create();
 //adoDotNetExample.Edit();
-adoDotNetExample.Delete();
+//adoDotNetExample.Delete();
 //adoDotNetExample.Update();
 //adoDotNetExample.Read();
+
+DapperExample dapperExample = new DapperExample();
+dapperExample.Create("My Blog Title", "John Doe", "This is the content of my blog.");
+//dapperExample.Read();
 
 Console.ReadKey();
