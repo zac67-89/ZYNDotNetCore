@@ -4,6 +4,7 @@ using System.Data;
 using System.Text;
 using System.Data.SqlClient;
 using Dapper;
+using ZYNDotNetCore.ConsoleApp.Models;
 
 namespace ZYNDotNetCore.ConsoleApp
 {
@@ -30,7 +31,7 @@ namespace ZYNDotNetCore.ConsoleApp
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
                 string query = "select * from tbl_blog where DeleteFlag = 0;";
-                var lst = db.Query(sql: query).ToList();
+                var lst = db.Query<BlogDataModel>(sql: query).ToList();
                 foreach (var item in lst)
                 {
                     Console.WriteLine(item.BlogId);
@@ -66,6 +67,31 @@ namespace ZYNDotNetCore.ConsoleApp
                 });
                 Console.WriteLine(result == 1 ? "Saving Successful." : "Saving Failed.");
             }
+        }
+        
+        public void Edit(int id)
+        {
+            using (IDbConnection db = new SqlConnection(_connectionString))
+            {
+                string query = @"SELECT * from tbl_blog where DeleteFlag = 0 and BlogId = @BlogId;";
+                var item = db.Query<BlogDataModel>(query, new BlogDataModel
+                {
+                    BlogId = id
+                }).FirstOrDefault();
+                
+                if(item is null)
+                {
+                    Console.WriteLine("No Data Found!");
+                    return;
+                }
+
+                    Console.WriteLine(item.BlogId);
+                    Console.WriteLine(item.BlogTitle);
+                    Console.WriteLine(item.BlogAuthor);
+                    Console.WriteLine(item.BlogContent);
+                
+             }
+               
         }
     }
 }

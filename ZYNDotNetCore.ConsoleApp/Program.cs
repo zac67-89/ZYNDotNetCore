@@ -28,7 +28,9 @@ AdoDotNetExample adoDotNetExample = new AdoDotNetExample();
 //adoDotNetExample.Read();
 
 DapperExample dapperExample = new DapperExample();
-dapperExample.Create("My Blog Title", "John Doe", "This is the content of my blog.");
+//dapperExample.Create("My Blog Title", "John Doe", "This is the content of my blog.");
+dapperExample.Edit(1);
+dapperExample.Edit(6);
 //dapperExample.Read();
 
 Console.ReadKey();
