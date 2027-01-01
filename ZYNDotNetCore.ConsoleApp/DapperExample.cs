@@ -74,7 +74,7 @@ namespace ZYNDotNetCore.ConsoleApp
             using (IDbConnection db = new SqlConnection(_connectionString))
             {
                 string query = @"SELECT * from tbl_blog where DeleteFlag = 0 and BlogId = @BlogId;";
-                var item = db.Query<BlogDataModel>(query, new BlogDataModel
+                var item = db.Query<BlogDapperDataModel>(query, new BlogDapperDataModel
                 {
                     BlogId = id
                 }).FirstOrDefault();
@@ -92,6 +92,42 @@ namespace ZYNDotNetCore.ConsoleApp
                 
              }
                
+        }
+    
+        public void Update(int id, string title, string author, string content)
+        {
+
+            using(IDbConnection db = new SqlConnection(_connectionString))
+            {
+                string query = $@"UPDATE [dbo].[Tbl_Blog]
+       SET [BlogTitle] = @BlogTitle
+          ,[BlogAuthor] = @BlogAuthor
+          ,[BlogContent] = @BlogContent
+          ,[DeleteFlag] = 0
+     WHERE BlogId = @BlogId;";
+
+                int result = db.Execute(query, new
+                {
+                    BlogId = id,
+                    BlogTitle = title,
+                    BlogAuthor = author,
+                    BlogContent = content
+                });
+                Console.WriteLine(result == 1 ? "Updating Successful." : "No Data Found.");
+            }
+        }
+    
+        public void Delete(int id)
+        {
+            using(IDbConnection db = new SqlConnection(_connectionString))
+            {
+                string query = $@"DELETE FROM [dbo].[Tbl_Blog]
+      WHERE BlogId = @BlogId;";
+
+                int result = db.Execute(query, new { BlogId = id});
+
+                Console.WriteLine(result > 0 ? "Deleting Successful." : "No Data Found!");
+            }
         }
     }
 }
