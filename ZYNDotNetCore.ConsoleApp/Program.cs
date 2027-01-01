@@ -19,18 +19,21 @@ Console.WriteLine("Hello, World!");
 
 // ""
 
-AdoDotNetExample adoDotNetExample = new AdoDotNetExample();
-
+//AdoDotNetExample adoDotNetExample = new AdoDotNetExample();
 //adoDotNetExample.Create();
 //adoDotNetExample.Edit();
 //adoDotNetExample.Delete();
 //adoDotNetExample.Update();
 //adoDotNetExample.Read();
 
-DapperExample dapperExample = new DapperExample();
+//DapperExample dapperExample = new DapperExample();
 //dapperExample.Create("My Blog Title", "John Doe", "This is the content of my blog.");
-dapperExample.Edit(1);
-dapperExample.Edit(6);
+//dapperExample.Edit(1);
+//dapperExample.Edit(6);
 //dapperExample.Read();
 
+EFCoreExample eFCoreExample = new EFCoreExample();
+//eFCoreExample.Read();
+eFCoreExample.Create("Sunny Sky", "Winnie The Pooh", "He loves sunny skies.");
+    
 Console.ReadKey();
